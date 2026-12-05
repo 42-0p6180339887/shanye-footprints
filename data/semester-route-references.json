@@ -1,0 +1,89 @@
+{
+  "act-73da29c360cf4dd3": {
+    "kind": "track",
+    "title": "铁坨山五缸",
+    "path": "semester-route-references/act-73da29c360cf4dd3.json",
+    "sourceLabel": "活动总文档 · 路线计划参考",
+    "representativePoint": {
+      "lat": 39.9325,
+      "lon": 115.93274
+    }
+  },
+  "act-31d5622fe6cdcc4d": {
+    "kind": "track",
+    "title": "三峰徒步",
+    "path": "semester-route-references/act-31d5622fe6cdcc4d.json",
+    "sourceLabel": "路线计划 · 路线简介",
+    "representativePoint": {
+      "lat": 40.07444,
+      "lon": 116.02052
+    }
+  },
+  "act-3078361dd17d082b": {
+    "kind": "track",
+    "title": "红螺三险（无险）",
+    "path": "semester-route-references/act-3078361dd17d082b.json",
+    "sourceLabel": "路线计划 · 多份参考轨迹之一",
+    "representativePoint": {
+      "lat": 39.71009,
+      "lon": 115.81762
+    }
+  },
+  "act-35f949e168f98b5e": {
+    "kind": "track",
+    "title": "金树塔－水水峪尖环穿",
+    "path": "semester-route-references/act-35f949e168f98b5e.json",
+    "sourceLabel": "路线计划 · 主路线",
+    "representativePoint": {
+      "lat": 39.93154,
+      "lon": 115.42521
+    }
+  },
+  "act-f2999c1fea1dbd47": {
+    "kind": "track",
+    "title": "夹墙沟－天桥山－朝阳洞",
+    "path": "semester-route-references/act-f2999c1fea1dbd47.json",
+    "sourceLabel": "路线计划 · 路线简介",
+    "representativePoint": {
+      "lat": 40.99194,
+      "lon": 118.03671
+    }
+  },
+  "act-0925269cd712e25d": {
+    "kind": "track",
+    "title": "房山大脊",
+    "path": "semester-route-references/act-0925269cd712e25d.json",
+    "sourceLabel": "路线计划 · 路线简介",
+    "representativePoint": {
+      "lat": 39.74627,
+      "lon": 115.88164
+    }
+  },
+  "act-f036a7132fe41a6f": {
+    "kind": "track",
+    "title": "四十里长嵯·反穿",
+    "path": "semester-route-references/act-f036a7132fe41a6f.json",
+    "sourceLabel": "路线计划 · 更新后的反穿参考路线",
+    "representativePoint": {
+      "lat": 40.78084,
+      "lon": 116.0368
+    }
+  },
+  "act-f14334cc0764c598": {
+    "kind": "track",
+    "title": "北灵韭菜坡－北灵－黄草梁－天津关",
+    "path": "semester-route-references/act-f14334cc0764c598.json",
+    "sourceLabel": "野营路线计划 · 主路线",
+    "representativePoint": {
+      "lat": 40.05309,
+      "lon": 115.57006
+    }
+  },
+  "act-81df46591be13964": {
+    "kind": "map-image",
+    "title": "了思台－白瀑寺环线",
+    "path": "semester-route-references/act-81df46591be13964.json",
+    "sourceLabel": "路线计划引用的两步路地图与海拔图",
+    "sourceId": "35440359"
+  }
+}

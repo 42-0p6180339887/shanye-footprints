@@ -47,6 +47,50 @@
   top: 11px;
 }
 
+#activities .resource-filters {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 24px;
+}
+
+#activities .resource-filters label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  cursor: pointer;
+  color: var(--archive-ink);
+  font-size: 13px;
+}
+
+#activities .resource-filters input {
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--archive-purple);
+}
+
+#activities .activity-resources,
+#activities .resource-index-notice {
+  color: var(--archive-purple);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+#activities .activity-resources {
+  display: block;
+  margin-top: 4px;
+}
+
+#activities .resource-index-notice button {
+  padding: 6px 8px;
+  color: inherit;
+  text-decoration: underline;
+}
+
 #activities .reset-button {
   min-height: 40px;
   padding: 0 7px;
@@ -967,4 +1011,45 @@
   #activity-dialog .route-tabs button {
     transition: none;
   }
+}
+.reference-source-tabs {
+  width: fit-content;
+  margin-bottom: 1rem;
+}
+.reference-map {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.reference-map summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.reference-map p {
+  margin: .65rem 0;
+}
+.reference-map p:empty {
+  display: none;
+}
+#reference-map-zoom {
+  font: inherit;
+  cursor: pointer;
+  margin: 0 0 .65rem;
+}
+#reference-map-viewport {
+  max-height: 65vh;
+  overflow: auto;
+}
+#reference-map-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#reference-map-viewport.is-zoomed img {
+  width: max(140%, 1000px);
+  max-width: none;
+}
+.reference-map[hidden], #reference-map-image[hidden], .reference-source-tabs[hidden] {
+  display: none;
 }

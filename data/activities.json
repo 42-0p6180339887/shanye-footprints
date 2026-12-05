@@ -1702,5 +1702,77 @@
     "type": "野营",
     "location": "库布齐",
     "status": "存在成行证据"
+  },
+  {
+    "id": "act-73da29c360cf4dd3",
+    "name": "铁坨山徒步",
+    "date": "2026-10-18",
+    "type": "徒步",
+    "location": null,
+    "status": "存在成行证据"
+  },
+  {
+    "id": "act-31d5622fe6cdcc4d",
+    "name": "三峰单日徒步",
+    "date": "2026-10-31",
+    "type": "徒步",
+    "location": null,
+    "status": "存在成行证据"
+  },
+  {
+    "id": "act-3078361dd17d082b",
+    "name": "红螺单日徒步拉练",
+    "date": "2026-11-01",
+    "type": "拉练",
+    "location": null,
+    "status": "存在成行证据"
+  },
+  {
+    "id": "act-35f949e168f98b5e",
+    "name": "金树塔－水水峪尖环穿",
+    "date": "2026-11-08",
+    "type": "徒步",
+    "location": null,
+    "status": "存在成行证据"
+  },
+  {
+    "id": "act-f2999c1fea1dbd47",
+    "name": "夹墙沟天桥山徒步",
+    "date": "2026-11-15",
+    "type": "徒步",
+    "location": null,
+    "status": "存在成行证据"
+  },
+  {
+    "id": "act-0925269cd712e25d",
+    "name": "房山大脊徒步",
+    "date": "2026-11-21",
+    "type": "徒步",
+    "location": null,
+    "status": "存在成行证据"
+  },
+  {
+    "id": "act-f036a7132fe41a6f",
+    "name": "四十里长嵯徒步",
+    "date": "2026-11-28",
+    "type": "徒步",
+    "location": null,
+    "status": "存在成行证据"
+  },
+  {
+    "id": "act-81df46591be13964",
+    "name": "了思台－白瀑寺联谊徒步",
+    "date": "2026-12-05",
+    "type": "徒步",
+    "location": null,
+    "status": "仅有计划证据"
+  },
+  {
+    "id": "act-f14334cc0764c598",
+    "name": "北灵山－黄草梁野营",
+    "date": "2026-12-05—2026-12-06",
+    "type": "野营",
+    "location": null,
+    "status": "仅有计划证据"
   }
 ]

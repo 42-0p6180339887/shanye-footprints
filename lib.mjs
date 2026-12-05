@@ -22,8 +22,8 @@ export function validateDocuments(documents, activities) {
     if (!ids.has(id)) throw new Error('文档所属活动不正确');
     if (doc === null) continue;
     if (Object.keys(doc).sort().join() !== 'kind,title,url' || typeof doc.title !== 'string' || !doc.title.trim() || doc.title.length > 500) throw new Error('活动文档字段不正确');
-    if (!['总文档', '准备会文档', '活动文档'].includes(doc.kind)) throw new Error('活动文档类型不正确');
-    if (typeof doc.url !== 'string' || !/^https:\/\/(?:tsinghuamc|my)\.feishu\.cn\/(?:wiki|docx)\/[A-Za-z0-9]+$/.test(doc.url)) throw new Error('只允许已经核对的飞书活动文档链接');
+    if (!['总文档', '准备会文档', '活动文档', '队记'].includes(doc.kind)) throw new Error('活动文档类型不正确');
+    if (typeof doc.url !== 'string' || !/^https:\/\/(?:tsinghuamc|my|acnat9all9kh)\.feishu\.cn\/(?:wiki|docx)\/[A-Za-z0-9]+$/.test(doc.url)) throw new Error('只允许已经核对的飞书活动文档链接');
   }
   return documents;
 }
@@ -67,7 +67,7 @@ function datePrefix(raw) {
 function activityStart(raw) {
   const start = datePrefix(raw);
   if (!start) return null;
-  if (!start.remainder) return {...start, range: false};
+  if (!start.remainder) return {...start, range: false, endTime: start.time};
   const tail = start.remainder.match(/^[-—–~～至到/]\s*(.+)$/)?.[1];
   if (!tail) return null;
   let end = datePrefix(tail);
@@ -81,6 +81,7 @@ function activityStart(raw) {
     const endYear = end.year || start.year + Number(end.month < start.month);
     const endDate = calendarDay(endYear, end.month, end.day);
     if (!endDate || endDate.time < start.time) return null;
+    return {...start, range: true, endTime: endDate.time};
   } else if (!end.year && end.month === start.month && end.day < start.day) return null;
   return {...start, range: true};
 }
@@ -91,10 +92,10 @@ export function dateInfo(value) {
   if (start) return {
     year: start.year ? String(start.year) : '', month: String(start.month).padStart(2, '0'),
     day: String(start.day).padStart(2, '0'), sort: start.year ? start.time : -Infinity,
-    complete: Boolean(start.year), range: start.range, raw,
+    endSort: start.year ? start.endTime : -Infinity, complete: Boolean(start.year), range: start.range, raw,
   };
   const year = raw.match(/^(20\d{2}|19\d{2})(?!\d)/)?.[1] || '';
-  return {year, month: '', day: '', sort: year ? Date.UTC(Number(year), 0, 1) - 1 : -Infinity, complete: false, range: false, raw};
+  return {year, month: '', day: '', sort: year ? Date.UTC(Number(year), 0, 1) - 1 : -Infinity, endSort: -Infinity, complete: false, range: false, raw};
 }
 
 export function seasonForDate(value) {
@@ -103,9 +104,21 @@ export function seasonForDate(value) {
     : month >= 9 && month <= 11 ? 'autumn' : 'winter';
 }
 
-export function selectActivities(rows, {query = '', year = '', type = '', season = ''} = {}) {
+export function activityResourceLabels(id, {documents, previewIds, referenceKinds}) {
+  const labels = [];
+  if (documents?.[id]) labels.push('活动原文');
+  if (previewIds?.has(id)) labels.push('路线预览');
+  const kind = referenceKinds?.get(id);
+  if (kind === 'track') labels.push('参考路线');
+  if (kind === 'map-image') labels.push('计划图');
+  return labels;
+}
+
+export function selectActivities(rows, {query = '', year = '', type = '', season = '', hasDocument = false, hasRoute = false} = {}, resources = {}) {
   const tokens = query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
   return rows.filter(row => {
+    if (hasDocument && !resources.documents?.[row.id]) return false;
+    if (hasRoute && !resources.previewIds?.has(row.id) && !resources.referenceKinds?.has(row.id)) return false;
     const searchable = [row.name, row.location, row.type, row.date].join(' ').toLocaleLowerCase();
     return (!year || (dateInfo(row.date).year || 'unknown') === year) && (!type || row.type === type)
       && (!season || seasonForDate(row.date) === season) && tokens.every(t => searchable.includes(t));

@@ -73,6 +73,11 @@
       </div>
     </header>
     <main>
+      <aside id="pages-mirror" class="pages-mirror container" aria-label="备用站信息" hidden>
+        <strong>清华山野备用站</strong>
+        <span>活动目录更新于 <time id="catalog-updated-on">…</time></span>
+        <a href="https://tsinghuamc.feishuapp.com/app/app_17fsfbsy0tr/">前往山野主站 <span aria-hidden="true">↗</span></a>
+      </aside>
       <section class="portal-hero container" aria-labelledby="page-title">
         <div class="portal-hero-copy"><p class="eyebrow"><span aria-hidden="true"></span>清华大学学生山野协会</p><h1 id="page-title">勇敢的心，<br /><span>自由之魂。</span></h1><p class="portal-intro">从清华园出发，一起走进山野。</p><div class="portal-hero-links"><a href="#recent">最近的山野 <span aria-hidden="true">↓</span></a><a href="https://tsinghuamc.feishuapp.com/app/app_17ej9a1rbyv/">我的足迹 <span aria-hidden="true">↗</span></a></div></div>
         <figure class="portal-hero-art"><div class="portal-emblem-mat"><img src="assets/portal/association-logo.png" alt="清华山野协会正式会徽：BRAVEHEART 与黑白山峰" width="801" height="508" fetchpriority="high" /></div><figcaption><span>THMC</span><span>BRAVE HEART · FREE SPIRIT</span></figcaption></figure>
@@ -89,10 +94,13 @@
       </section>
       <section id="recent" class="portal-recent container" aria-labelledby="recent-title">
         <div class="portal-section-heading"><div><p class="eyebrow">OUR JOURNEYS</p><h2 id="recent-title">最近的山野</h2></div><a href="#activities" class="portal-text-link">全部活动 <span aria-hidden="true">↓</span></a></div>
-        <div id="recent-activities" class="portal-journey-grid" aria-live="polite"><p>正在加载近期活动…</p></div>
+        <div id="recent-activities" class="portal-journey-grid" aria-live="polite">
+          <div class="portal-journey-group"><h3>近期计划</h3><div id="upcoming-plans"><p>正在加载计划…</p></div></div>
+          <div class="portal-journey-group"><h3>最近成行</h3><div id="recent-confirmed"><p>正在加载成行记录…</p></div></div>
+        </div>
       </section>
       <section id="knowledge" class="portal-library container" aria-labelledby="knowledge-title">
-        <div class="portal-section-heading"><div><p class="eyebrow">FIELD LIBRARY</p><h2 id="knowledge-title">山野资料库</h2></div><span class="portal-section-note">点击卡片，前往飞书阅读</span></div>
+        <div class="portal-section-heading"><div><p class="eyebrow">FIELD LIBRARY</p><h2 id="knowledge-title">山野资料库</h2></div><a href="#expeditions" class="portal-text-link">近年登山与科考 <span aria-hidden="true">↓</span></a></div>
         <div class="portal-library-grid">
           <a class="portal-library-card" href="https://tsinghuamc.feishu.cn/wiki/wikcnlBlWrvETeMpGXC6UvGfhjc" target="_blank" rel="noopener noreferrer"><div class="portal-library-cover"><img src="assets/portal/library-journal.webp" alt="" width="960" height="640" loading="lazy" /></div><div class="portal-library-body"><h3>山野图书馆<span aria-hidden="true">↗</span></h3><p>户外书籍、参考资料与阅读收藏。</p></div></a>
           <a class="portal-library-card" href="https://tsinghuamc.feishu.cn/wiki/TzDuwlamgimZT8kWKQZcDkJ7naf" target="_blank" rel="noopener noreferrer"><div class="portal-library-cover"><img src="assets/portal/technique-journal.webp" alt="" width="960" height="640" loading="lazy" /></div><div class="portal-library-body"><h3>技术委员会<span aria-hidden="true">↗</span></h3><p>攀登技术、经验分享与专题文章。</p></div></a>
@@ -101,6 +109,17 @@
           <a class="portal-library-card" href="https://tsinghuamc.feishu.cn/wiki/wikcnc4GyU4C0EH1UBPCws7N2fh" target="_blank" rel="noopener noreferrer"><div class="portal-library-cover"><img src="assets/portal/mountaineering-journal.webp" alt="" width="960" height="640" loading="lazy" /></div><div class="portal-library-body"><h3>登山队<span aria-hidden="true">↗</span></h3><p>历年登山报告与山野故事。</p></div></a>
           <a class="portal-library-card" href="https://tsinghuamc.feishu.cn/wiki/TMDpwkppxiY6Lmktf5lc5YTonXc" target="_blank" rel="noopener noreferrer"><div class="portal-library-cover"><img src="assets/portal/rules-journal.webp" alt="" width="960" height="640" loading="lazy" /></div><div class="portal-library-body"><h3>规章制度<span aria-hidden="true">↗</span></h3><p>协会章程、活动条例与装备租借。</p></div></a>
         </div>
+      </section>
+      <section id="expeditions" class="container portal-library expedition-archive" aria-labelledby="expeditions-title">
+        <div class="expedition-heading">
+          <h2 id="expeditions-title">近年登山与科考</h2>
+          <span id="expedition-span"></span>
+        </div>
+        <div id="expedition-years"></div>
+        <dialog id="expedition-photo-viewer" class="expedition-photo-viewer" aria-labelledby="expedition-photo-caption">
+          <div><h3 id="expedition-photo-caption"></h3><form method="dialog"><button type="submit" autofocus>关闭</button></form></div>
+          <img id="expedition-photo-full" alt="" />
+        </dialog>
       </section>
       <section class="portal-map-section container" aria-labelledby="journey-map-title">
         <div class="portal-section-heading"><div><p class="eyebrow">FROM TSINGHUA TO THE MOUNTAINS</p><h2 id="journey-map-title">从清华园出发</h2></div><div class="hero-stats"><span><strong id="stat-count">—</strong> 个活动</span><span id="stat-span">—</span></div></div>
@@ -147,6 +166,7 @@
               </g>
               <g id="map-selected-point" aria-hidden="true"></g>
             </svg>
+            <div id="map-pin-tip" class="map-pin-tip" aria-hidden="true" hidden></div>
             <div
               id="map-neighbors"
               class="map-neighbors"
@@ -174,7 +194,7 @@
         </div>
         <div class="hero-bottom">
           <span>来到山野是因为山，留在山野是因为人。</span
-          ><a id="latest-activity" href="#activities">从最近的一次出发 ↗</a>
+          ><a id="latest-activity" href="#activities">查看活动集锦 ↗</a>
         </div>
       </section>
       <section
@@ -221,6 +241,10 @@
           ><button type="button" id="reset-filters" class="reset-button">
             重置 ↺
           </button>
+          <div class="resource-filters" role="group" aria-label="资料筛选">
+            <label><input type="checkbox" id="has-route-filter">有路线资料</label>
+            <label><input type="checkbox" id="has-document-filter">有活动原文</label>
+          </div>
         </form>
         <p id="season-help" class="sr-only">
           多日活动按开始日期归季；冬季按自然年。只有月日的活动保留在“年份未注明”。
@@ -228,6 +252,10 @@
         <div class="list-heading">
           <p id="result-count" role="status" aria-live="polite">正在加载…</p>
           <p id="season-unknown" role="status" hidden></p>
+        </div>
+        <div class="resource-index-notice" id="resource-index-notice" hidden>
+          <span id="resource-index-message" role="status"></span>
+          <button type="button" id="retry-resource-indexes" hidden>重试</button>
         </div>
         <p id="load-error" class="message-state" role="alert" hidden></p>
         <div
@@ -334,6 +362,10 @@
               </button>
             </div>
           </div>
+          <div id="route-sources" class="route-tabs reference-source-tabs" role="group" aria-label="选择路线来源" hidden>
+            <button type="button" id="route-source-current" aria-pressed="true">当前轨迹</button>
+            <button type="button" id="route-source-reference" aria-pressed="false">计划参考</button>
+          </div>
           <div class="route-layout">
             <div class="route-stage">
               <div id="route-three-wrap" hidden>
@@ -422,6 +454,15 @@
             ></svg>
           </div>
         </section>
+        <details id="reference-map" class="reference-map" hidden>
+          <summary>路线计划原图</summary>
+          <p id="reference-map-info"></p>
+          <p id="reference-map-status" role="status"></p>
+          <button type="button" id="reference-map-zoom" aria-pressed="false" hidden>放大原图</button>
+          <div id="reference-map-viewport" tabindex="0" aria-label="路线计划长图">
+            <img id="reference-map-image" alt="路线计划原图" hidden />
+          </div>
+        </details>
         <section
           id="activity-document"
           class="activity-document"

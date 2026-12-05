@@ -262,6 +262,12 @@ body {
   stroke-width: 1.6;
   stroke-linejoin: round;
 }
+.pin-reference {
+  fill: #f7f3fd;
+  stroke: #653d76;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
 .point-star {
   opacity: 0.9;
   pointer-events: none;
@@ -284,7 +290,7 @@ body {
   stroke: #695371;
   stroke-width: 1.5;
 }
-.selected-star {
+.pin-star.selected-marker {
   fill: #94704c;
   stroke: #fff7de;
   stroke-width: 2;
@@ -855,6 +861,50 @@ body {
 }
 .map-credit a {
   margin-left: auto;
+}
+.map-credit #map-period,
+.map-credit #map-location-note {
+  font-size: 12px;
+  color: #525945;
+}
+#map-location-note:not([hidden]) {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  align-items: center;
+}
+.map-key-reference {
+  color: #62376e;
+}
+.map-credit .map-plan-link {
+  min-height: 44px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: #583266;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.map-credit .map-plan-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.map-pin-tip {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  max-width: calc(100% - 16px);
+  padding: 5px 9px;
+  background: #fffdf8;
+  border: 1px solid #d6d8c8;
+  border-radius: 3px;
+  color: #423b44;
+  font-size: 12px;
+  line-height: 1.45;
+  pointer-events: none;
 }
 .map-basemap-note {
   margin: 0 16px 12px;

@@ -1,4 +1,52 @@
 /* The public portal shares the existing container and leaves activity tools intact. */
+.pages-mirror:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink);
+}
+.pages-mirror strong, .pages-mirror a { color: var(--purple); }
+.pages-mirror time { font-variant-numeric: tabular-nums; }
+.pages-mirror a { margin-left: auto; text-underline-offset: 3px; }
+section.expedition-archive { margin-block: 28px 42px; scroll-margin-top: 72px; }
+.expedition-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0 14px; }
+.expedition-heading h2 { margin: 0; font: 400 clamp(21px, 2.4vw, 31px)/1.35 var(--serif); }
+.expedition-heading > span, .expedition-articles small, .expedition-format { color: #68636a; font-size: 12px; }
+.expedition-year { border-top: 1px solid #d7d1ca; scroll-margin-top: 74px; }
+.expedition-year:last-child { border-bottom: 1px solid #d7d1ca; }
+.expedition-year > summary { display: grid; grid-template-columns: 65px 1fr 18px; align-items: center; gap: 12px; min-height: 45px; padding: 8px 2px; color: #433b42; cursor: pointer; list-style: none; }
+.expedition-year > summary::-webkit-details-marker { display: none; }
+.expedition-year > summary::after { content: '+'; color: #583266; text-align: center; font-size: 19px; }
+.expedition-year[open] > summary::after { content: '−'; }
+.expedition-date { color: #67476b; font: 400 23px/1 var(--serif); font-variant-numeric: tabular-nums; }
+.expedition-year[open] > summary { color: #362338; }
+.expedition-content { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; padding: 4px 0 20px 79px; }
+.expedition-articles { display: grid; align-content: start; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.expedition-articles li { display: grid; justify-items: start; gap: 3px; }
+.expedition-title { color: #47234f; font: 500 17px/1.5 var(--serif); text-underline-offset: 4px; }
+.expedition-format { font-size: 11px; }
+.expedition-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-content: start; }
+.expedition-photo { display: block; color: #545053; font-size: 12px; text-decoration: none; line-height: 1.5; }
+button.expedition-photo { width: 100%; border: 0; padding: 0; background: none; font-family: inherit; text-align: left; cursor: zoom-in; }
+.expedition-photo-viewer { margin: auto; width: min(94vw, 900px); max-height: 94dvh; border: 1px solid #d7d1ca; padding: 14px; background: #f7f6f4; color: #332c34; }
+.expedition-photo-viewer::backdrop { background: rgb(33 26 34 / 82%); }
+.expedition-photo-viewer > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.expedition-photo-viewer h3 { font: 500 18px/1.4 var(--serif); }
+.expedition-photo-viewer button { padding: 7px 13px; border: 1px solid #cfc3d1; border-radius: 3px; background: #fff; color: #583266; cursor: pointer; }
+.expedition-photo-viewer img { display: block; width: 100%; max-height: 76dvh; object-fit: contain; }
+.expedition-photo img { width: 100%; aspect-ratio: 3/2; display: block; object-fit: cover; background: #eae7e0; margin-bottom: 5px; }
+.expedition-photo:hover span, .expedition-title:hover { text-decoration: underline; }
+.expedition-year summary:focus-visible, .expedition-content a:focus-visible { outline: 2px solid #714b7c; outline-offset: 2px; }
+@media (max-width: 700px) {
+  section.expedition-archive { margin-block: 18px 28px; }
+  .expedition-year > summary { grid-template-columns: 54px 1fr 18px; gap: 8px; }
+  .expedition-content { grid-template-columns: 1fr; gap: 16px; padding: 2px 0 17px; }
+  .expedition-photos { max-width: 480px; }
+}
 :is(.portal-hero, .portal-services, .portal-work, .portal-recent, .portal-library, .portal-map-section, .portal-entry-dialog) {
   --portal-purple: #583266;
   --portal-paper: #f7f6f4;
@@ -217,6 +265,24 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
+}
+
+.portal-journey-group h3 {
+  margin: 0 0 12px;
+  color: var(--portal-purple);
+  font: 500 18px/1.45 var(--serif);
+}
+
+.portal-journey-empty {
+  margin: 0;
+  padding: 22px 0;
+  border-top: 1px solid var(--portal-line);
+  color: var(--portal-muted);
+  font-size: 14px;
+}
+
+.portal-journey + .portal-journey {
+  border-top: 0;
 }
 
 .portal-journey {
@@ -587,16 +653,12 @@
 
   .portal-journey-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0;
+    gap: 22px;
   }
 
   .portal-journey {
     gap: 16px;
     padding-block: 17px;
-  }
-
-  .portal-journey + .portal-journey {
-    border-top: 0;
   }
 
   .portal-journey-date {

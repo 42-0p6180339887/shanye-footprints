@@ -82,11 +82,21 @@ export function createTrackClient({apiBase = TRACK_API_BASE, previewBase = new U
     return result;
   }
   async function manifest() {
-    if (!manifestRequest) manifestRequest = jsonRequest(new URL('index.json', previewBase), undefined, 3000).catch(() => ({}));
+    if (!manifestRequest) manifestRequest = jsonRequest(new URL('index.json', previewBase), undefined, 5000).then(index => {
+      if (!index || typeof index !== 'object' || Array.isArray(index) ||
+          Object.entries(index).some(([id, entry]) => !ACTIVITY.test(id) || !validState(entry?.state, id))) {
+        throw new Error('路线预览索引格式异常');
+      }
+      return index;
+    }).catch(error => { manifestRequest = undefined; throw error; });
     return manifestRequest;
   }
+  async function getPreviewActivityIds() {
+    const index = await manifest();
+    return new Set(Object.keys(index).filter(id => index[id].state.currentId));
+  }
   async function staticTrack(activityId, versionId) {
-    const entry = (await manifest())[activityId];
+    const entry = (await manifest().catch(() => ({})))[activityId];
     if (!validState(entry?.state, activityId) || !entry.state.versions.some(version => version.id === versionId)) return null;
     const key = `static:${activityId}:${versionId}`;
     if (!pending.has(key)) pending.set(key, (async () => {
@@ -124,16 +134,17 @@ export function createTrackClient({apiBase = TRACK_API_BASE, previewBase = new U
       const track = cachedTrack(activityId, state.currentId);
       if (track) return {state, track, source: 'cache'};
     }
-    const entry = (await manifest())[activityId];
+    const entry = (await manifest().catch(() => ({})))[activityId];
     const staticState = validState(entry?.state, activityId) ? entry.state : null;
     if (!validState(state, activityId) || staticState && staticState.revision > state.revision) state = staticState;
     if (!state?.currentId) return null;
     const track = cachedTrack(activityId, state.currentId) || await staticTrack(activityId, state.currentId);
     return track ? {state, track, source: 'static'} : null;
   }
-  return {trackRequest, getTrackPreview};
+  return {trackRequest, getTrackPreview, getPreviewActivityIds};
 }
 
 const defaultClient = createTrackClient();
 export const trackRequest = defaultClient.trackRequest;
 export const getTrackPreview = defaultClient.getTrackPreview;
+export const getPreviewActivityIds = defaultClient.getPreviewActivityIds;
